@@ -3,268 +3,980 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="AMUX" />
+    <meta name="keywords" content="AMUX, software engineering, custom software development, web application development, mobile application development, automation solutions, digital solutions" />
     <meta
       name="description"
-      content="AMUX builds practical technology products that address real-world problems through thoughtful product design and engineering."
+      content="AMUX is a software engineering company building custom software, web and mobile applications, and automation solutions around real business requirements."
     />
-    <meta name="theme-color" content="#fffaf3" />
-    <title>AMUX - Website</title>
+    <meta name="theme-color" content="#05070b" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AMUX" />
+    <meta property="og:title" content="AMUX — Custom Software &amp; Digital Solutions" />
+    <meta
+      property="og:description"
+      content="Explore practical, secure and reliable software solutions designed around real-world requirements."
+    />
+    <meta property="og:url" content="https://amux.in/" />
+    <meta property="og:image" content="https://amux.in/assets/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AMUX — Custom Software &amp; Digital Solutions" />
+    <meta
+      name="twitter:description"
+      content="Custom software, web applications, mobile applications and automation solutions by AMUX."
+    />
+    <meta name="twitter:image" content="https://amux.in/assets/og-image.png" />
+    <title>AMUX — Custom Software &amp; Digital Solutions</title>
+    <link rel="canonical" href="https://amux.in/" />
     <link rel="icon" type="image/png" href="assets/favicon.png" />
-    <link rel="stylesheet" href="css/global.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
     <link rel="stylesheet" href="css/home.css" />
-    <link rel="stylesheet" href="css/products.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "AMUX",
+        "url": "https://amux.in/",
+        "logo": "https://amux.in/assets/favicon.png",
+        "description": "AMUX engineers custom software, web applications, mobile applications and automation solutions.",
+        "email": "helloamux@gmail.com",
+        "knowsAbout": [
+          "Custom software development",
+          "Web application development",
+          "Mobile application development",
+          "Workflow automation",
+          "Responsible software engineering"
+        ]
+      }
+    </script>
   </head>
-  <body data-page="home">
-    <header class="site-header">
-      <div class="container nav">
-        <a href="index.html" class="brand" aria-label="AMUX home">
-          <span class="brand-mark">AMUX</span>
-          <span class="brand-sub">Technology for real life</span>
-        </a>
-        <nav class="main-nav" aria-label="Main navigation">
-          <a href="index.html">Home</a><a href="about.html">About</a
-          ><a href="products.html">Products</a>
-          <a href="services.html">Services</a>
-          <a href="careers.html">Careers</a><a href="contact.html">Contact</a>
-        </nav>
-        <a class="button button-primary nav-cta" href="submit-problem.html"
-          >Share a problem</a
-        >
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-        >
-          <span></span>
-        </button>
-      </div>
-      <nav class="mobile-nav" aria-label="Mobile navigation">
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="products.html">Products</a>
-        <a href="codeclash.html">CodeClash</a>
-        <a href="services.html">Services</a>
-        <a href="problems.html">Problems we solve</a>
-        <a href="leadership.html">Leadership</a>
-        <a href="careers.html">Careers</a>
-        <a href="news.html">News & updates</a>
-        <a href="contact.html">Contact</a>
-        <a href="submit-problem.html">Submit a problem</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-      </nav>
-    </header>
+  <body>
+    <!-- Mouse-following ambient gradient (vanishes when cursor leaves viewport) -->
+    <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+    <!-- Right-Side Vertical Liquid Navbar (Desktop) -->
+    <nav class="side-nav" aria-label="Main navigation">
+      <a href="#home" class="side-nav-item is-active" data-section="home">
+        <span class="side-nav-label">Home</span>
+        <span class="side-nav-icon" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path
+              d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"
+            />
+          </svg>
+        </span>
+      </a>
+      <a href="#workflow" class="side-nav-item" data-section="workflow">
+        <span class="side-nav-label">Solutions</span>
+        <span class="side-nav-icon" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+        </span>
+      </a>
+      <a href="#direction" class="side-nav-item" data-section="direction">
+        <span class="side-nav-label">About</span>
+        <span class="side-nav-icon" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <circle cx="12" cy="8" r="4" />
+            <path d="M4 21a8 8 0 0 1 16 0" />
+          </svg>
+        </span>
+      </a>
+      <a href="#cta" class="side-nav-item" data-section="cta">
+        <span class="side-nav-label">Contact</span>
+        <span class="side-nav-icon" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width="18"
+            height="18"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.8"
+          >
+            <path
+              d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"
+            />
+            <polyline points="22,6 12,13 2,6" />
+          </svg>
+        </span>
+      </a>
+    </nav>
+
+    <!-- Mobile Floating Hamburger (auto-hides on scroll down, zero header space) -->
+    <button
+      class="mobile-fab"
+      id="mobile-fab"
+      type="button"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="mobile-drawer"
+    >
+      <span></span>
+    </button>
+
+    <nav
+      class="mobile-drawer"
+      id="mobile-drawer"
+      aria-label="Mobile navigation"
+    >
+      <a href="#home">Home</a>
+      <a href="#workflow">Solutions</a>
+      <a href="#direction">About</a>
+      <a href="#cta">Contact</a>
+    </nav>
 
     <main>
-      <section class="home-hero">
-        <div class="container home-hero-layout">
-          <div class="home-intro">
-            <span class="eyebrow"
-              >Thoughtful technology. Practical impact.</span
-            >
-            <h1>Good technology starts with a real problem.</h1>
-            <p>
-              AMUX builds technology products that address practical problems
-              with thoughtful product design and engineering. We provide
-              specialized services through AMUX Ideon and Thrive.
+      <!-- SECTION 1 — HERO (Starts flush at top, zero header space) -->
+      <section class="hero" id="home">
+        <div class="hero-inner">
+          <div class="hero-copy reveal">
+            <span class="hero-brand">AMUX<span class="dot">.</span></span>
+            <h1>
+              Engineering a Smarter,<br />
+              <span class="text-blue">Safer Digital World.</span>
+            </h1>
+            <p class="hero-desc">
+              AMUX engineers practical software, web and mobile solutions around
+              real requirements. Our own technology products are under
+              construction.
             </p>
             <div class="hero-actions">
-              <a class="button button-primary" href="products.html"
-                >Explore our products</a
+              <a href="#workflow" class="btn btn-primary">
+                Explore Solutions
+              </a>
+              <a href="#direction" class="btn btn-secondary">
+                About AMUX <span class="arrow">&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="hero-media reveal">
+            <div class="hero-img-slot">
+              <img
+                src="assets/hero.png"
+                alt="AMUX hero image"
+                width="2000"
+                height="2000"
+                fetchpriority="high"
+              />
+              <span class="hero-placeholder" aria-hidden="true">
+                <span class="hero-placeholder-label">HERO IMAGE</span>
+                <span>Upload hero.png to assets/</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section division-section" id="divisions">
+        <div class="section-wrap">
+          <div class="section-head reveal">
+            <span class="mono-tag">What AMUX Does</span>
+          </div>
+          <div class="division-grid">
+            <article class="division-card reveal">
+              <span class="division-index">01 / PRODUCTS</span>
+              <h3>AMUX's own products are under development.</h3>
+              <p>
+                Our own technology products are in development, with more
+                details to come when they are ready to introduce. For now, our
+                focus is on building thoughtfully and getting the foundations
+                right. We are also available to discuss practical software
+                solutions and work that may be a fit.
+              </p>
+              <span class="division-status">UNDER CONSTRUCTION</span>
+            </article>
+            <article class="division-card division-card-accent reveal">
+              <span class="division-index">02 / SOLUTIONS</span>
+              <h3>Solutions shaped around your requirements.</h3>
+              <p>
+                We work with you to understand the need, agree a suitable scope
+                and engineer a practical digital solution. From early discovery
+                and system design through implementation and validation, we keep
+                the work grounded in your requirements, constraints and intended
+                outcomes.
+              </p>
+              <a href="#workflow" class="text-link"
+                >Explore Solutions <span aria-hidden="true">→</span></a
               >
-              <a class="button button-secondary" href="submit-problem.html"
-                >Share a problem</a
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Full Solutions scope -->
+      <section class="content-section capability-section" id="capabilities">
+        <div class="section-wrap">
+          <div class="section-head reveal">
+            <span class="mono-tag">Current Engineering Scope</span>
+            <h2>A focused set of capabilities.</h2>
+            <p>
+              We take on work where the need, technical fit and expected
+              outcome can be understood before implementation begins.
+            </p>
+          </div>
+          <div class="capability-ledger reveal">
+            <article>
+              <span class="division-index">01 / SOFTWARE</span>
+              <h3>Custom Software Development</h3>
+              <p>Purpose-built software for a defined workflow, audience or operational need.</p>
+            </article>
+            <article>
+              <span class="division-index">02 / WEB</span>
+              <h3>Web Application Development</h3>
+              <p>Browser-based systems shaped around the people, permissions and tasks they support.</p>
+            </article>
+            <article>
+              <span class="division-index">03 / MOBILE</span>
+              <h3>Mobile Application Development</h3>
+              <p>Mobile experiences where a dedicated application is the right fit for the work.</p>
+            </article>
+            <article>
+              <span class="division-index">04 / AUTOMATION</span>
+              <h3>Automation Solutions</h3>
+              <p>Reduce repetitive steps while keeping important decisions clear and accountable.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Solutions workflow -->
+      <section class="content-section alt-band" id="workflow">
+        <div class="section-wrap">
+          <div class="section-head reveal">
+            <span class="mono-tag">Solutions</span>
+            <h2>From requirements to implementation.</h2>
+          </div>
+
+          <div class="pipeline reveal">
+            <div class="pipeline-track" aria-hidden="true"></div>
+
+            <div class="pipeline-stage">
+              <div class="stage-marker">
+                <span class="stage-dot"></span>
+                <span class="stage-code">01</span>
+              </div>
+              <h3>Understand</h3>
+              <p>
+                Clarify objectives, users, constraints and clear system
+                boundaries.
+              </p>
+            </div>
+
+            <div class="pipeline-stage">
+              <div class="stage-marker">
+                <span class="stage-dot"></span>
+                <span class="stage-code">02</span>
+              </div>
+              <h3>Architect</h3>
+              <p>
+                Design modular structures with reliability and security
+                considered early.
+              </p>
+            </div>
+
+            <div class="pipeline-stage">
+              <div class="stage-marker">
+                <span class="stage-dot"></span>
+                <span class="stage-code">03</span>
+              </div>
+              <h3>Engineer</h3>
+              <p>Build clean, maintainable software aligned to agreed scope.</p>
+            </div>
+
+            <div class="pipeline-stage">
+              <div class="stage-marker">
+                <span class="stage-dot"></span>
+                <span class="stage-code">04</span>
+              </div>
+              <h3>Validate</h3>
+              <p>Test critical flows, edge cases and operational behaviour.</p>
+            </div>
+
+            <div class="pipeline-stage">
+              <div class="stage-marker">
+                <span class="stage-dot is-final"></span>
+                <span class="stage-code">05</span>
+              </div>
+              <h3>Deliver</h3>
+              <p>Hand over documented, dependable systems ready for use.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3 — ENGINEERING PHILOSOPHY (Equal Height + Vertical Pagination + Swipe) -->
+      <section class="content-section" id="philosophy">
+        <div class="section-wrap">
+          <div class="phil-layout reveal">
+            <div class="phil-lead">
+              <span class="mono-tag">Engineering Philosophy</span>
+              <h2>Standards reflected in the work.</h2>
+              <p>
+                Quality is demonstrated through precise architecture, clear
+                boundaries and dependable execution—not slogans.
+              </p>
+              <span class="phil-hint" id="phil-hint"
+                >Scroll to view principles</span
               >
             </div>
-            <div class="home-proofline" aria-label="AMUX approach">
-              <span>Problem-led</span><span>Product-minded</span
-              ><span>Built with care</span>
-            </div>
-          </div>
-          <div
-            class="home-art"
-            aria-label="A visual representation of turning problems into products"
-          >
-            <div class="orbit orbit-one"></div>
-            <div class="orbit orbit-two"></div>
-            <div class="art-core">
-              <span>AMUX</span><small>build with purpose</small>
-            </div>
-            <div class="art-node node-problem">
-              <span class="node-icon">01</span><span>Understand</span>
-            </div>
-            <div class="art-node node-product">
-              <span class="node-icon">02</span><span>Build</span>
-            </div>
-            <div class="art-node node-impact">
-              <span class="node-icon">03</span><span>Improve</span>
-            </div>
-          </div>
-        </div>
-        <div class="container home-note">
-          <span class="note-rule"></span>
-          <p>
-            One growing company, building practical products today and exploring
-            what should come next.
-          </p>
-        </div>
-      </section>
 
-      <section class="section section-tint">
-        <div class="container">
-          <div class="section-heading">
-            <span class="section-label">How we build</span>
-            <h2>We build products for real problems.</h2>
-            <p>
-              AMUX is a product-based technology company focused on turning real
-              problems into useful, reliable, and continuously improving
-              products.
-            </p>
-          </div>
-
-          <div class="card-grid grid-three">
-            <article class="surface-card home-value">
-              <span class="card-index">01</span>
-              <h3>Start with the problem</h3>
-              <p>
-                We begin by understanding the real problem, the people affected
-                by it, and what a better solution needs to achieve.
-              </p>
-            </article>
-
-            <article class="surface-card home-value">
-              <span class="card-index">02</span>
-              <h3>Build the product</h3>
-              <p>
-                We turn validated ideas into practical technology products
-                through thoughtful product decisions, engineering, and focused
-                execution.
-              </p>
-            </article>
-
-            <article class="surface-card home-value">
-              <span class="card-index">03</span>
-              <h3>Improve with purpose</h3>
-              <p>
-                We learn from real usage, measure what matters, and continuously
-                improve our products as problems, users, and needs evolve.
-              </p>
-            </article>
-          </div>
-        </div>
-      </section>
-
-      <section class="section home-explore">
-        <div class="container">
-          <div class="section-heading">
-            <span class="section-label">Explore AMUX</span>
-            <h2>Products at our core. Services built around technology.</h2>
-            <p>
-              AMUX builds its own technology products and provides specialized
-              services through AMUX Ideon and Thrive.
-            </p>
-          </div>
-
-          <div class="card-grid grid-three explore-grid">
-            <a class="surface-card explore-card" href="products.html">
-              <span class="explore-kicker">01 / Products</span>
-              <h3>Our Products</h3>
-              <p>
-                Explore technology products built, developed, and operated by
-                AMUX, including CodeClash.
-              </p>
-              <span class="card-arrow" aria-hidden="true">↗</span>
-            </a>
-
-            <a class="surface-card explore-card" href="services.html">
-              <span class="explore-kicker">02 / Services</span>
-              <h3>Our Services</h3>
-              <p>
-                Discover AMUX Ideon and Thrive—our specialized services for
-                product development, technology learning, and expert mentorship.
-              </p>
-              <span class="card-arrow" aria-hidden="true">↗</span>
-            </a>
-
-            <a class="surface-card explore-card" href="about.html">
-              <span class="explore-kicker">03 / Company</span>
-              <h3>About AMUX</h3>
-              <p>
-                Learn about AMUX, our product-first approach, engineering
-                mindset, and direction.
-              </p>
-              <span class="card-arrow" aria-hidden="true">↗</span>
-            </a>
-
-            <a class="surface-card explore-card" href="contact.html">
-              <span class="explore-kicker">04 / Contact</span>
-              <h3>Contact AMUX</h3>
-              <p>
-                Get in touch with AMUX about our products, services,
-                partnerships, or other opportunities.
-              </p>
-              <span class="card-arrow" aria-hidden="true">↗</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <section class="section home-cta-wrap">
-        <div class="container">
-          <div class="cta-band">
-            <span class="section-label">Have something in mind?</span>
-            <h2>Tell us about a problem that deserves a better solution.</h2>
-            <p>
-              We are always looking for real problems to solve. If you have a
-              problem that could benefit from a practical technology solution,
-              we want to hear about it.
-            </p>
-            <a class="button button-primary" href="submit-problem.html"
-              >Submit a problem</a
+            <div
+              class="phil-viewer"
+              id="phil-viewer"
+              tabindex="0"
+              aria-label="Engineering philosophy principles"
             >
+              <div
+                class="phil-pagination"
+                role="tablist"
+                aria-label="Philosophy steps"
+              >
+                <button
+                  class="phil-dot is-active"
+                  data-index="0"
+                  aria-label="Principle 1"
+                  aria-selected="true"
+                ></button>
+                <button
+                  class="phil-dot"
+                  data-index="1"
+                  aria-label="Principle 2"
+                  aria-selected="false"
+                ></button>
+                <button
+                  class="phil-dot"
+                  data-index="2"
+                  aria-label="Principle 3"
+                  aria-selected="false"
+                ></button>
+                <button
+                  class="phil-dot"
+                  data-index="3"
+                  aria-label="Principle 4"
+                  aria-selected="false"
+                ></button>
+                <button
+                  class="phil-dot"
+                  data-index="4"
+                  aria-label="Principle 5"
+                  aria-selected="false"
+                ></button>
+                <span class="phil-counter" id="phil-counter">01 / 05</span>
+              </div>
+
+              <div class="phil-slides" id="phil-slides">
+                <article class="phil-slide is-active" data-index="0">
+                  <span class="phil-num">01</span>
+                  <h3>Clarity before complexity.</h3>
+                  <p>
+                    Understand the real requirement before introducing tools,
+                    abstractions or layers.
+                  </p>
+                </article>
+
+                <article class="phil-slide" data-index="1">
+                  <span class="phil-num">02</span>
+                  <h3>Security as a design consideration.</h3>
+                  <p>
+                    Think through trust, privacy and failure boundaries from the
+                    beginning of every system.
+                  </p>
+                </article>
+
+                <article class="phil-slide" data-index="2">
+                  <span class="phil-num">03</span>
+                  <h3>Reliability through engineering.</h3>
+                  <p>
+                    Build predictable software tested around the behaviour
+                    people and operations depend on.
+                  </p>
+                </article>
+
+                <article class="phil-slide" data-index="3">
+                  <span class="phil-num">04</span>
+                  <h3>Purpose before technology.</h3>
+                  <p>
+                    Adopt emerging technology only when it solves a meaningful
+                    problem responsibly.
+                  </p>
+                </article>
+
+                <article class="phil-slide" data-index="4">
+                  <span class="phil-num">05</span>
+                  <h3>Continuous improvement.</h3>
+                  <p>
+                    Refine processes, code quality and system resilience with
+                    every iteration.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 4 — FUTURE DIRECTION -->
+      <section class="content-section alt-band" id="direction">
+        <div class="section-wrap">
+          <div class="direction-block reveal">
+            <span class="mono-tag">Future Direction</span>
+            <h2>Building for What Comes Next.</h2>
+            <p>
+              AMUX continues to explore intelligent systems, developer
+              infrastructure and responsible software engineering, with a
+              long-term interest in more resilient and trustworthy digital
+              systems.
+            </p>
+            <a href="#cta" class="text-link">Contact AMUX &rarr;</a>
+          </div>
+          <div class="about-mission reveal">
+            <div>
+              <span class="mono-tag">Why AMUX Exists</span>
+              <h3>Technology should earn its place.</h3>
+              <p>
+                Useful software starts with understanding who it serves, what
+                it must do and the systems it depends on.
+              </p>
+            </div>
+            <div>
+              <span class="mono-tag">Our Mission</span>
+              <h3>Engineer useful, dependable systems.</h3>
+              <p>
+                Clear requirements, security-conscious design and responsible
+                engineering guide the work from discovery through delivery.
+              </p>
+            </div>
+          </div>
+          <div class="about-principles reveal" aria-label="AMUX principles">
+            <article><span>01</span><h3>Engineering integrity</h3><p>Be clear about what is known, feasible and still needs resolution.</p></article>
+            <article><span>02</span><h3>Engineering accountability</h3><p>Own technical decisions and communicate trade-offs clearly.</p></article>
+            <article><span>03</span><h3>Security-conscious design</h3><p>Consider privacy, trust and boundaries as part of system design.</p></article>
+            <article><span>04</span><h3>Long-term reliability</h3><p>Prefer systems that remain understandable and maintainable as they evolve.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="image-carousel-section"
+        aria-label="AMUX engineering visuals"
+      >
+        <div class="section-wrap">
+          <div
+            class="image-carousel"
+            role="region"
+            aria-roledescription="carousel"
+            aria-label="Engineering visuals"
+          >
+            <div
+              class="image-carousel-stage"
+              id="image-carousel-stage"
+              tabindex="0"
+              role="group"
+              aria-label="Select the left or right side of the image to move between visuals"
+            >
+              <figure
+                class="image-carousel-slide is-active"
+                aria-hidden="false"
+              >
+                <img
+                  src="assets/engineering-layers.svg"
+                  data-upload-src="assets/carousal1.jpg"
+                  alt="AMUX engineering visual 1"
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </figure>
+              <figure class="image-carousel-slide" aria-hidden="true">
+                <img
+                  src="assets/signal-network.svg"
+                  data-upload-src="assets/carousal2.jpg"
+                  alt="AMUX engineering visual 2"
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </figure>
+              <figure class="image-carousel-slide" aria-hidden="true">
+                <img
+                  src="assets/resilient-systems.svg"
+                  data-upload-src="assets/carousal3.jpg"
+                  alt="AMUX engineering visual 3"
+                  width="1600"
+                  height="900"
+                  loading="lazy"
+                  decoding="async"
+                  draggable="false"
+                />
+              </figure>
+            </div>
+            <div
+              class="image-carousel-pagination"
+              role="group"
+              aria-label="Choose an image"
+            >
+              <button
+                class="image-carousel-dot is-active"
+                type="button"
+                aria-label="Show image 1"
+                aria-current="true"
+              ></button>
+              <button
+                class="image-carousel-dot"
+                type="button"
+                aria-label="Show image 2"
+                aria-current="false"
+              ></button>
+              <button
+                class="image-carousel-dot"
+                type="button"
+                aria-label="Show image 3"
+                aria-current="false"
+              ></button>
+            </div>
+            <span
+              class="image-carousel-status"
+              aria-live="polite"
+              aria-atomic="true"
+            ></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- FINAL CTA (No card — rising bottom gradient + button only) -->
+      <section class="bottom-cta" id="cta">
+        <div class="bottom-cta-inner reveal">
+          <h2>Have a project or idea to discuss?</h2>
+          <a href="mailto:helloamux@gmail.com" class="btn btn-primary btn-lg">
+            Start a Conversation <span class="arrow">&rarr;</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- FAQ and policy content: final section before the footer -->
+      <section class="content-section alt-band" id="practical-details">
+        <div class="section-wrap policy-layout">
+          <div class="faq-block reveal">
+            <span class="mono-tag">A Few Practical Details</span>
+            <h2>Before we begin.</h2>
+            <details>
+              <summary>How do you decide if a project is a fit?</summary>
+              <p>
+                We assess the need, technical fit, constraints and expected
+                outcome. If the work is outside our scope or not ready for
+                clear implementation, we explain that directly.
+              </p>
+            </details>
+            <details>
+              <summary>When are scope, cost and timing confirmed?</summary>
+              <p>
+                Scope, cost and timing are discussed once the requirement and
+                constraints are clear. Contacting AMUX does not create an
+                engagement or commitment.
+              </p>
+            </details>
+          </div>
+          <div class="policy-block reveal" id="privacy">
+            <span class="mono-tag">Privacy</span>
+            <h2>Information you share.</h2>
+            <p>
+              AMUX does not collect or store personal information through this
+              website. Messages sent through your email application are handled
+              by your email provider and retained only as needed to respond.
+            </p>
+            <p>
+              Please avoid sending passwords or sensitive personal information
+              unless it is necessary for the conversation.
+            </p>
+          </div>
+          <div class="policy-block reveal" id="terms">
+            <span class="mono-tag">Terms</span>
+            <h2>Using the AMUX website.</h2>
+            <p>
+              Website content is provided for general information and may
+              change as AMUX and its capabilities evolve. Product and project
+              availability should be confirmed directly.
+            </p>
+            <p>
+              Please do not misuse the website or use AMUX names and original
+              content in a way that misrepresents their source or affiliation.
+            </p>
           </div>
         </div>
       </section>
     </main>
 
+    <!-- FOOTER -->
     <footer class="site-footer">
-      <div class="container footer-grid">
-        <div>
-          <p class="footer-brand">AMUX</p>
-          <p class="footer-text">
-            We build technology products around real-world problems, with
-            practical value and thoughtful engineering in mind.
-          </p>
+      <div class="footer-inner">
+        <span class="footer-brand">AMUX<span class="dot">.</span></span>
+        <div class="footer-links">
+          <a href="#workflow">Solutions</a>
+          <a href="#direction">About</a>
+          <a href="#cta">Contact</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#terms">Terms</a>
+          <a href="mailto:helloamux@gmail.com">Email AMUX</a>
         </div>
-        <div>
-          <h2 class="footer-heading">Explore</h2>
-          <ul class="footer-list">
-            <li><a href="about.html">About</a></li>
-            <li><a href="products.html">Products</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="careers.html">Careers</a></li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="footer-heading">Connect</h2>
-          <ul class="footer-list">
-            <li>
-              <a href="mailto:helloamux@gmail.com">helloamux@gmail.com</a>
-            </li>
-            <li><a href="submit-problem.html">Submit a problem</a></li>
-            <li><a href="privacy.html">Privacy</a></li>
-            <li><a href="terms.html">Terms</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="container footer-bottom">
-        <p class="footer-meta">© 2026 AMUX</p>
-        <p class="footer-meta">
-          <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a>
-        </p>
+        <span class="footer-copy">© 2026 AMUX</span>
       </div>
     </footer>
-    <script src="js/site.js" defer></script>
+
+    <script>
+      // Show the uploaded hero image when it is available.
+      (function () {
+        const image = document.querySelector(".hero-img-slot img");
+        if (!image) return;
+
+        const showImage = () => image.parentElement.classList.add("is-loaded");
+        if (image.complete && image.naturalWidth > 0) {
+          showImage();
+        } else {
+          image.addEventListener("load", showImage, { once: true });
+        }
+      })();
+
+      // 1. Mouse-tracking radial gradient (vanishes on mouseleave)
+      (function () {
+        const glow = document.getElementById("cursor-glow");
+        if (!glow) return;
+        let mx = -999,
+          my = -999,
+          cx = -999,
+          cy = -999,
+          active = false;
+
+        document.addEventListener("mousemove", (e) => {
+          mx = e.clientX;
+          my = e.clientY;
+          if (!active) {
+            active = true;
+            cx = mx;
+            cy = my;
+            glow.classList.add("is-active");
+          }
+        });
+
+        document.addEventListener("mouseleave", () => {
+          active = false;
+          glow.classList.remove("is-active");
+        });
+
+        window.addEventListener("blur", () => {
+          active = false;
+          glow.classList.remove("is-active");
+        });
+
+        function tick() {
+          if (active) {
+            cx += (mx - cx) * 0.14;
+            cy += (my - cy) * 0.14;
+            glow.style.transform = `translate3d(${cx - 320}px, ${cy - 320}px, 0)`;
+          }
+          requestAnimationFrame(tick);
+        }
+        tick();
+      })();
+
+      // 2. Mobile Floating Hamburger (auto-hides on scroll down)
+      (function () {
+        const fab = document.getElementById("mobile-fab");
+        const drawer = document.getElementById("mobile-drawer");
+        let lastY = window.scrollY;
+
+        window.addEventListener(
+          "scroll",
+          () => {
+            const y = window.scrollY;
+            if (fab && !drawer.classList.contains("is-open")) {
+              fab.classList.toggle("is-hidden", y > lastY && y > 80);
+            }
+            lastY = y;
+          },
+          { passive: true },
+        );
+
+        if (fab && drawer) {
+          fab.addEventListener("click", () => {
+            const open = fab.getAttribute("aria-expanded") === "true";
+            fab.setAttribute("aria-expanded", String(!open));
+            drawer.classList.toggle("is-open", !open);
+          });
+          drawer.querySelectorAll("a").forEach((a) => {
+            a.addEventListener("click", () => {
+              fab.setAttribute("aria-expanded", "false");
+              drawer.classList.remove("is-open");
+            });
+          });
+        }
+      })();
+
+      // 3. Scroll Reveal & Active Side Nav
+      if (
+        "IntersectionObserver" in window &&
+        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        const revealObs = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12 },
+        );
+        document
+          .querySelectorAll(".reveal")
+          .forEach((el) => revealObs.observe(el));
+      } else {
+        document
+          .querySelectorAll(".reveal")
+          .forEach((el) => el.classList.add("is-visible"));
+      }
+
+      const sideItems = document.querySelectorAll(
+        ".side-nav-item[data-section]",
+      );
+      const secObs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              sideItems.forEach((item) => {
+                item.classList.toggle(
+                  "is-active",
+                  item.dataset.section === entry.target.id,
+                );
+              });
+            }
+          });
+        },
+        { threshold: 0.45 },
+      );
+      document
+        .querySelectorAll("section[id]")
+        .forEach((s) => secObs.observe(s));
+
+      // 4. Philosophy Vertical Pagination + Scroll + Mobile Swipe
+      (function () {
+        const viewer = document.getElementById("phil-viewer");
+        const slides = Array.from(document.querySelectorAll(".phil-slide"));
+        const dots = Array.from(document.querySelectorAll(".phil-dot"));
+        const counter = document.getElementById("phil-counter");
+        const hint = document.getElementById("phil-hint");
+        if (!viewer || !slides.length) return;
+
+        let current = 0;
+        let wheelLock = false;
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        function updateHint() {
+          if (hint) {
+            hint.textContent =
+              window.innerWidth <= 900
+                ? "Swipe left or right to view"
+                : "Scroll to view principles";
+          }
+        }
+        updateHint();
+        window.addEventListener("resize", updateHint);
+
+        function goTo(index) {
+          const next = Math.max(0, Math.min(slides.length - 1, index));
+          if (next === current) return;
+          current = next;
+
+          slides.forEach((s, i) =>
+            s.classList.toggle("is-active", i === current),
+          );
+          dots.forEach((d, i) => {
+            d.classList.toggle("is-active", i === current);
+            d.setAttribute("aria-selected", String(i === current));
+          });
+          if (counter) {
+            counter.textContent = `${String(current + 1).padStart(2, "0")} / 0${slides.length}`;
+          }
+        }
+
+        dots.forEach((dot) => {
+          dot.addEventListener("click", () => goTo(Number(dot.dataset.index)));
+        });
+
+        viewer.addEventListener(
+          "wheel",
+          (e) => {
+            const goingDown = e.deltaY > 0;
+            const canAdvance =
+              (goingDown && current < slides.length - 1) ||
+              (!goingDown && current > 0);
+            if (!canAdvance) return;
+
+            e.preventDefault();
+            if (wheelLock) return;
+            wheelLock = true;
+            goTo(current + (goingDown ? 1 : -1));
+            setTimeout(() => {
+              wheelLock = false;
+            }, 380);
+          },
+          { passive: false },
+        );
+
+        viewer.addEventListener(
+          "touchstart",
+          (e) => {
+            touchStartX = e.changedTouches[0].clientX;
+            touchStartY = e.changedTouches[0].clientY;
+          },
+          { passive: true },
+        );
+
+        viewer.addEventListener(
+          "touchend",
+          (e) => {
+            const dx = e.changedTouches[0].clientX - touchStartX;
+            const dy = e.changedTouches[0].clientY - touchStartY;
+            if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+              goTo(current + (dx < 0 ? 1 : -1));
+            }
+          },
+          { passive: true },
+        );
+      })();
+
+      // 5. Manual image carousel
+      (function () {
+        const stage = document.getElementById("image-carousel-stage");
+        if (!stage) return;
+
+        const slides = Array.from(
+          stage.querySelectorAll(".image-carousel-slide"),
+        );
+        const dots = Array.from(
+          document.querySelectorAll(".image-carousel-dot"),
+        );
+        const status = document.querySelector(".image-carousel-status");
+        let current = 0;
+        let pointerStartX = null;
+        let suppressClick = false;
+
+        stage.querySelectorAll("img[data-upload-src]").forEach((image) => {
+          const fallbackSrc = image.getAttribute("src");
+          image.addEventListener("error", () => {
+            if (image.dataset.fallbackApplied) return;
+            image.dataset.fallbackApplied = "true";
+            image.src = fallbackSrc;
+          });
+
+          if (window.location.protocol === "file:") {
+            image.src = image.dataset.uploadSrc;
+          } else if ("fetch" in window) {
+            fetch(image.dataset.uploadSrc, { method: "HEAD" })
+              .then((response) => {
+                if (response.ok) image.src = image.dataset.uploadSrc;
+              })
+              .catch((error) => {
+                console.error(
+                  `Unable to check optional carousel image ${image.dataset.uploadSrc}`,
+                  error,
+                );
+              });
+          }
+        });
+
+        function showSlide(index) {
+          current = (index + slides.length) % slides.length;
+
+          slides.forEach((slide, i) => {
+            const isActive = i === current;
+            slide.classList.toggle("is-active", isActive);
+            slide.setAttribute("aria-hidden", String(!isActive));
+          });
+          dots.forEach((dot, i) => {
+            const isActive = i === current;
+            dot.classList.toggle("is-active", isActive);
+            dot.setAttribute("aria-current", String(isActive));
+          });
+          if (status) {
+            status.textContent = `Image ${current + 1} of ${slides.length}`;
+          }
+        }
+
+        dots.forEach((dot, index) => {
+          dot.addEventListener("click", () => showSlide(index));
+        });
+
+        stage.addEventListener("pointerdown", (event) => {
+          pointerStartX = event.clientX;
+        });
+
+        stage.addEventListener("pointerup", (event) => {
+          if (pointerStartX === null) return;
+          const distance = event.clientX - pointerStartX;
+          pointerStartX = null;
+          if (Math.abs(distance) < 45) return;
+
+          suppressClick = true;
+          showSlide(current + (distance < 0 ? 1 : -1));
+        });
+
+        stage.addEventListener("pointercancel", () => {
+          pointerStartX = null;
+        });
+
+        stage.addEventListener("click", (event) => {
+          if (suppressClick) {
+            suppressClick = false;
+            return;
+          }
+
+          const bounds = stage.getBoundingClientRect();
+          const clickedRight = event.clientX - bounds.left >= bounds.width / 2;
+          showSlide(current + (clickedRight ? 1 : -1));
+        });
+
+        stage.addEventListener("keydown", (event) => {
+          if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+          event.preventDefault();
+          showSlide(current + (event.key === "ArrowRight" ? 1 : -1));
+        });
+      })();
+    </script>
   </body>
 </html>
