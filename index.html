@@ -181,17 +181,19 @@
 
           <div class="hero-media reveal">
             <div class="hero-img-slot">
-              <img
-                src="assets/hero.png"
-                alt="AMUX hero image"
-                width="2000"
-                height="2000"
-                fetchpriority="high"
-              />
-              <span class="hero-placeholder" aria-hidden="true">
-                <span class="hero-placeholder-label">HERO IMAGE</span>
-                <span>Upload hero.png to assets/</span>
-              </span>
+              <video
+                class="hero-video"
+                aria-label="AMUX engineering motion visual"
+                autoplay
+                muted
+                loop
+                playsinline
+                disablepictureinpicture
+                preload="auto"
+              >
+                <source src="assets/hero.mp4" type="video/mp4" />
+              </video>
+              <div class="hero-video-wash" aria-hidden="true"></div>
             </div>
           </div>
         </div>
@@ -659,15 +661,13 @@
     <script>
       // Show the uploaded hero image when it is available.
       (function () {
-        const image = document.querySelector(".hero-img-slot img");
-        if (!image) return;
+        const video = document.querySelector(".hero-video");
+        if (!video) return;
 
-        const showImage = () => image.parentElement.classList.add("is-loaded");
-        if (image.complete && image.naturalWidth > 0) {
-          showImage();
-        } else {
-          image.addEventListener("load", showImage, { once: true });
-        }
+        video.controls = false;
+        video.disablePictureInPicture = true;
+        video.addEventListener("contextmenu", (event) => event.preventDefault());
+        video.play().catch(() => {});
       })();
 
       // 1. Mouse-tracking radial gradient (vanishes on mouseleave)
