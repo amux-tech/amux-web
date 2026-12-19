@@ -1438,6 +1438,11 @@ a {
     animation: none !important;
   }
 
+  .hero-img-slot img,
+  .hero-placeholder {
+    transition: none;
+  }
+
   .division-card,
   .image-carousel-slide,
   .image-carousel-dot,
