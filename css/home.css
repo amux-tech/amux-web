@@ -758,16 +758,7 @@ a {
 }
 
 .social-orbit-ring {
-  position: absolute;
-  z-index: -1;
-  width: 310px;
-  height: 310px;
-  border: 1px solid rgba(120, 170, 255, 0.08);
-  border-radius: 50%;
-  box-shadow:
-    inset 0 0 48px rgba(6, 95, 240, 0.035),
-    0 0 48px rgba(6, 95, 240, 0.025);
-  animation: social-ring-breathe 6s ease-in-out infinite;
+  display: none;
 }
 
 .social-pulse {
@@ -844,26 +835,26 @@ a {
 }
 
 .social-instagram {
-  left: 16%;
-  top: 14%;
-  width: 94px;
-  height: 94px;
+  left: 27%;
+  top: 20%;
+  width: 74px;
+  height: 74px;
   animation-delay: -0.8s;
 }
 
 .social-linkedin {
-  right: 13%;
-  top: 19%;
-  width: 116px;
-  height: 116px;
+  right: 27%;
+  top: 24%;
+  width: 88px;
+  height: 88px;
   animation-delay: -2.2s;
 }
 
 .social-website {
   left: 50%;
   top: 50%;
-  width: 138px;
-  height: 138px;
+  width: 112px;
+  height: 112px;
   transform: translate(-50%, -50%);
   z-index: 3;
   border-color: rgba(120, 170, 255, 0.28);
@@ -871,24 +862,24 @@ a {
 }
 
 .social-mail {
-  left: 18%;
-  bottom: 10%;
-  width: 78px;
-  height: 78px;
+  left: 27%;
+  bottom: 16%;
+  width: 64px;
+  height: 64px;
   animation-delay: -3.4s;
 }
 
 .social-whatsapp {
-  right: 16%;
-  bottom: 8%;
-  width: 88px;
-  height: 88px;
+  right: 28%;
+  bottom: 13%;
+  width: 72px;
+  height: 72px;
   color: #91c8ad;
   animation-delay: -1.6s;
 }
 
 @keyframes social-node-float {
-  50% { margin-top: -8px; }
+  50% { margin-top: -6px; }
 }
 
 @keyframes social-center-float {
@@ -1963,45 +1954,44 @@ a {
   }
 
   .social-orbit {
-    min-height: 220px;
+    min-height: 240px;
   }
 
   .social-orbit-ring {
-    width: 210px;
-    height: 210px;
+    display: none;
   }
 
   .social-instagram {
-    left: 8%;
-    top: 9%;
+    left: 17%;
+    top: 18%;
+    width: 58px;
+    height: 58px;
+  }
+
+  .social-linkedin {
+    right: 14%;
+    top: 20%;
     width: 68px;
     height: 68px;
   }
 
-  .social-linkedin {
-    right: 5%;
-    top: 13%;
+  .social-website {
     width: 82px;
     height: 82px;
   }
 
-  .social-website {
-    width: 96px;
-    height: 96px;
-  }
-
   .social-mail {
-    left: 10%;
-    bottom: 5%;
-    width: 62px;
-    height: 62px;
+    left: 18%;
+    bottom: 12%;
+    width: 52px;
+    height: 52px;
   }
 
   .social-whatsapp {
-    right: 9%;
-    bottom: 4%;
-    width: 68px;
-    height: 68px;
+    right: 16%;
+    bottom: 10%;
+    width: 58px;
+    height: 58px;
   }
 
 
