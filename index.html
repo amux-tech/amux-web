@@ -590,6 +590,7 @@
 
       <section
         class="image-carousel-section"
+        id="carousel"
         aria-label="AMUX engineering visuals"
       >
         <div class="section-wrap">
@@ -844,24 +845,107 @@
       const sideItems = document.querySelectorAll(
         ".side-nav-item[data-section]",
       );
-      const secObs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              sideItems.forEach((item) => {
-                item.classList.toggle(
-                  "is-active",
-                  item.dataset.section === entry.target.id,
-                );
-              });
-            }
+      const navMap = {
+        home: "home",
+        divisions: "workflow",
+        capabilities: "workflow",
+        workflow: "workflow",
+        philosophy: "direction",
+        direction: "direction",
+        carousel: "direction",
+        cta: "cta",
+        "practical-details": "cta",
+      };
+
+      function updateActiveNav() {
+        const viewportCenter = window.innerHeight / 2;
+        let activeNav = "home";
+        let closestDistance = Infinity;
+
+        document.querySelectorAll("section[id]").forEach((section) => {
+          const rect = section.getBoundingClientRect();
+          if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+
+          const sectionCenter = rect.top + rect.height / 2;
+          const distance = Math.abs(sectionCenter - viewportCenter);
+          if (distance < closestDistance) {
+            closestDistance = distance;
+            activeNav = navMap[section.id] || "home";
+          }
+        });
+
+        sideItems.forEach((item) => {
+          item.classList.toggle(
+            "is-active",
+            item.dataset.section === activeNav,
+          );
+        });
+      }
+
+      let navScrollFrame = 0;
+      window.addEventListener(
+        "scroll",
+        () => {
+          if (navScrollFrame) return;
+          navScrollFrame = window.requestAnimationFrame(() => {
+            navScrollFrame = 0;
+            updateActiveNav();
           });
         },
-        { threshold: 0.45 },
+        { passive: true },
       );
+      updateActiveNav();
+
+      // Section label highlight: animate only after the label becomes visible.
+      const highlightObserver = new IntersectionObserver(
+        (entries) => {
+          const labels = Array.from(
+            document.querySelectorAll(".mono-tag.highlight-tag"),
+          );
+
+          const visibleLabels = labels
+            .map((label) => ({
+              label,
+              rect: label.getBoundingClientRect(),
+            }))
+            .filter(({ rect }) =>
+              rect.bottom > 0 &&
+              rect.top < window.innerHeight &&
+              rect.height > 0,
+            )
+            .sort((a, b) => {
+              const aDistance = Math.abs(
+                a.rect.top + a.rect.height / 2 - window.innerHeight / 2,
+              );
+              const bDistance = Math.abs(
+                b.rect.top + b.rect.height / 2 - window.innerHeight / 2,
+              );
+              return aDistance - bDistance;
+            });
+
+          labels.forEach((label) => label.classList.remove("is-highlight"));
+
+          const activeLabel = visibleLabels[0]?.label;
+          if (!activeLabel) return;
+
+          void activeLabel.offsetWidth;
+          activeLabel.classList.add("is-highlight");
+        },
+        { threshold: [0, 0.6, 1] },
+      );
+
       document
-        .querySelectorAll("section[id]")
-        .forEach((s) => secObs.observe(s));
+        .querySelectorAll(
+          "#divisions .mono-tag, " +
+          "#workflow .mono-tag, " +
+          "#capabilities .mono-tag, " +
+          "#philosophy .mono-tag, " +
+          "#direction .direction-block .mono-tag",
+        )
+        .forEach((label) => {
+          label.classList.add("highlight-tag");
+          highlightObserver.observe(label);
+        });
 
       // 4. Philosophy Vertical Pagination + Scroll + Mobile Swipe
       (function () {
