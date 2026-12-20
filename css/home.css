@@ -28,6 +28,11 @@
 html {
   scroll-behavior: smooth;
   background: var(--bg);
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
 }
 
 body {
@@ -839,16 +844,16 @@ a {
 }
 
 .social-instagram {
-  left: 27%;
-  top: 20%;
+  left: 18%;
+  top: 12%;
   width: 74px;
   height: 74px;
   animation-delay: -0.8s;
 }
 
 .social-linkedin {
-  right: 27%;
-  top: 24%;
+  right: 16%;
+  top: 18%;
   width: 88px;
   height: 88px;
   animation-delay: -2.2s;
@@ -870,16 +875,16 @@ a {
 }
 
 .social-mail {
-  left: 27%;
-  bottom: 16%;
+  left: 18%;
+  bottom: 12%;
   width: 64px;
   height: 64px;
   animation-delay: -3.4s;
 }
 
 .social-whatsapp {
-  right: 28%;
-  bottom: 13%;
+  right: 16%;
+  bottom: 10%;
   width: 72px;
   height: 72px;
   color: #91c8ad;
@@ -1920,6 +1925,39 @@ a {
   .social-orbit {
     min-height: 320px;
     height: 320px;
+  }
+
+  .social-instagram {
+    left: 14%;
+    top: 12%;
+    width: 64px;
+    height: 64px;
+  }
+
+  .social-linkedin {
+    right: 12%;
+    top: 15%;
+    width: 68px;
+    height: 68px;
+  }
+
+  .social-website {
+    width: 92px;
+    height: 92px;
+  }
+
+  .social-mail {
+    left: 14%;
+    bottom: 10%;
+    width: 56px;
+    height: 56px;
+  }
+
+  .social-whatsapp {
+    right: 12%;
+    bottom: 8%;
+    width: 60px;
+    height: 60px;
   }
 
   .about-mission,
