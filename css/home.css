@@ -788,6 +788,9 @@ a {
   position: absolute;
   display: grid;
   place-items: center;
+  z-index: 1;
+  backface-visibility: hidden;
+  transform: translateZ(0);
   border: 1px solid rgba(164, 198, 255, 0.18);
   border-radius: 50%;
   background:
@@ -804,7 +807,6 @@ a {
     border-color 220ms ease,
     color 220ms ease,
     box-shadow 220ms ease;
-  animation: social-node-float 5s ease-in-out infinite;
 }
 
 .social-node svg {
@@ -824,6 +826,7 @@ a {
 
 .social-node:hover,
 .social-node:focus-visible {
+  z-index: 5;
   border-color: rgba(120, 170, 255, 0.58);
   color: #d6e6ff;
   box-shadow:
@@ -831,7 +834,7 @@ a {
     0 22px 42px rgba(0, 0, 0, 0.38),
     0 0 26px rgba(6, 95, 240, 0.22);
   outline: 0;
-  transform: scale(1.08) translateY(-4px);
+  transform: translateZ(0) scale(1.06);
 }
 
 .social-instagram {
@@ -858,7 +861,11 @@ a {
   transform: translate(-50%, -50%);
   z-index: 3;
   border-color: rgba(120, 170, 255, 0.28);
-  animation: social-center-float 5.5s ease-in-out infinite;
+}
+
+.social-website:hover,
+.social-website:focus-visible {
+  transform: translate(-50%, -50%) scale(1.06);
 }
 
 .social-mail {
@@ -876,14 +883,6 @@ a {
   height: 72px;
   color: #91c8ad;
   animation-delay: -1.6s;
-}
-
-@keyframes social-node-float {
-  50% { margin-top: -6px; }
-}
-
-@keyframes social-center-float {
-  50% { transform: translate(-50%, calc(-50% - 8px)); }
 }
 
 @keyframes social-ring-breathe {
@@ -1955,6 +1954,7 @@ a {
 
   .social-orbit {
     min-height: 240px;
+    height: 240px;
   }
 
   .social-orbit-ring {
@@ -1962,15 +1962,15 @@ a {
   }
 
   .social-instagram {
-    left: 17%;
-    top: 18%;
+    left: 12%;
+    top: 14%;
     width: 58px;
     height: 58px;
   }
 
   .social-linkedin {
-    right: 14%;
-    top: 20%;
+    right: 10%;
+    top: 16%;
     width: 68px;
     height: 68px;
   }
@@ -1981,19 +1981,18 @@ a {
   }
 
   .social-mail {
-    left: 18%;
-    bottom: 12%;
+    left: 12%;
+    bottom: 10%;
     width: 52px;
     height: 52px;
   }
 
   .social-whatsapp {
-    right: 16%;
-    bottom: 10%;
+    right: 10%;
+    bottom: 8%;
     width: 58px;
     height: 58px;
   }
-
 
   .capability-ledger article,
   .capability-ledger article:nth-child(even),
@@ -2036,6 +2035,37 @@ a {
 
   .featured-product-mark {
     min-height: 170px;
+  }
+}
+
+@media (max-width: 360px) {
+  .social-instagram {
+    left: 10%;
+    width: 52px;
+    height: 52px;
+  }
+
+  .social-linkedin {
+    right: 8%;
+    width: 60px;
+    height: 60px;
+  }
+
+  .social-website {
+    width: 72px;
+    height: 72px;
+  }
+
+  .social-mail {
+    left: 10%;
+    width: 48px;
+    height: 48px;
+  }
+
+  .social-whatsapp {
+    right: 8%;
+    width: 52px;
+    height: 52px;
   }
 }
 
