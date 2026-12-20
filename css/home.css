@@ -2689,8 +2689,21 @@ a {
     border-radius: 50%;
     background: rgba(18, 31, 52, 0.72);
     color: #a9c7f7;
-    font-size: 0.68rem;
-    font-weight: 700;
+  }
+
+  .mobile-social-links svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .mobile-social-links .social-node-dot {
+    fill: currentColor;
+    stroke: none;
   }
 
   .content-section {
